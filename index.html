@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Markerless WebAR (Mobile Only)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@ar-js-org/ar.js@3.4.2/aframe/build/aframe-ar-nft.min.js"></script>
+    
+    <style>
+      #desktop-message {
+        display: none;
+        text-align: center;
+        padding: 60px 30px;
+        font-size: 18px;
+        color: #333;
+      }
+    </style>
+
+    <script>
+      function isMobileDevice() {
+        return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      }
+
+      window.onload = function () {
+        if (!isMobileDevice()) {
+          document.getElementById('desktop-message').style.display = 'block';
+          document.getElementById('ar-scene').style.display = 'none';
+        }
+      };
+    </script>
+  </head>
+
+  <body style="margin: 0; overflow: hidden;">
+    <!-- Shown only on desktop -->
+    <div id="desktop-message">
+      <h2>This AR experience works only on mobile and tablet devices.</h2>
+      <p>Open this link on your phone or tablet to view in AR.</p>
+    </div>
+
+    <!-- AR scene (only shown on mobile) -->
+    <a-scene
+      id="ar-scene"
+      embedded
+      vr-mode-ui="enabled: false"
+      renderer="logarithmicDepthBuffer: true;"
+      arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;"
+      device-orientation-permission-ui="enabled: true"
+    >
+      <!-- Place model directly in front of the user -->
+      <a-entity 
+        gltf-model="model.glb" 
+        position="0 0 -2" 
+        scale="0.5 0.5 0.5" 
+        rotation="0 180 0"
+        animation__float="property: position; dir: alternate; dur: 2000; easing: easeInOutSine; loop: true; to: 0 0.1 -2"
+      ></a-entity>
+
+      <a-camera></a-camera>
+    </a-scene>
+  </body>
+</html>
